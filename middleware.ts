@@ -4,7 +4,7 @@ export async function corsMiddleware(ctx: Context, next: Next) {
   ctx.response.headers.set("Access-Control-Allow-Origin", "*");
   ctx.response.headers.set(
     "Access-Control-Allow-Methods",
-    "GET, POST, PUT, DELETE"
+    "GET, POST, PUT, DELETE",
   );
   ctx.response.headers.set("Access-Control-Allow-Headers", "Content-Type");
   await next();

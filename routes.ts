@@ -1,16 +1,16 @@
 import { Router } from "@oak/oak";
 import {
+  createColumn,
+  createTask,
+  deleteColumn,
+  deleteTask,
   getColumns,
   getTasks,
-  createColumn,
-  reorderColumns,
-  createTask,
   moveTask,
+  reorderColumns,
   reorderTasks,
-  updateTask,
-  deleteTask,
-  deleteColumn,
   updateColumn,
+  updateTask,
 } from "./database.ts";
 
 const router = new Router({ prefix: "/api" });
