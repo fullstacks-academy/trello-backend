@@ -2,7 +2,12 @@
   "tasks": {
     "dev": "deno run --allow-net --allow-read --allow-write --allow-env --watch server.ts"
   },
+  "lint": {
+    "rules": {
+      "tags": ["recommended"]
+    }
+  },
   "imports": {
-    "@oak/oak": "jsr:@oak/oak@^17.1.5"
+    "@oak/oak": "jsr:@oak/oak@17.1.5"
   }
 }

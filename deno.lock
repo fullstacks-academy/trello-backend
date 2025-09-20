@@ -1,9 +1,10 @@
 {
   "version": "5",
   "specifiers": {
+    "jsr:@duncan/lint@*": "0.1.2",
     "jsr:@oak/commons@1": "1.0.1",
-    "jsr:@oak/oak@^17.1.5": "17.1.5",
-    "jsr:@std/assert@1": "1.0.13",
+    "jsr:@oak/oak@17.1.5": "17.1.5",
+    "jsr:@std/assert@1": "1.0.14",
     "jsr:@std/bytes@1": "1.0.6",
     "jsr:@std/crypto@1": "1.0.5",
     "jsr:@std/encoding@1": "1.0.10",
@@ -16,6 +17,9 @@
     "npm:path-to-regexp@^6.3.0": "6.3.0"
   },
   "jsr": {
+    "@duncan/lint@0.1.2": {
+      "integrity": "9f856b9790ff9b08ce6583456e08171f23232a4f5d6ac020d47d37ca8a26a68e"
+    },
     "@oak/commons@1.0.1": {
       "integrity": "889ff210f0b4292591721be07244ecb1b5c118742f5273c70cf30d7cd4184d0c",
       "dependencies": [
@@ -42,8 +46,8 @@
     "@std/assert@1.0.9": {
       "integrity": "a9f0c611a869cc791b26f523eec54c7e187aab7932c2c8e8bea0622d13680dcd"
     },
-    "@std/assert@1.0.13": {
-      "integrity": "ae0d31e41919b12c656c742b22522c32fb26ed0cba32975cb0de2a273cb68b29"
+    "@std/assert@1.0.14": {
+      "integrity": "68d0d4a43b365abc927f45a9b85c639ea18a9fab96ad92281e493e4ed84abaa4"
     },
     "@std/bytes@1.0.6": {
       "integrity": "f6ac6adbd8ccd99314045f5703e23af0a68d7f7e58364b47d2c7f408aeb5820a"
@@ -89,7 +93,7 @@
   },
   "workspace": {
     "dependencies": [
-      "jsr:@oak/oak@^17.1.5"
+      "jsr:@oak/oak@17.1.5"
     ]
   }
 }
