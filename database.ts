@@ -59,7 +59,7 @@ export function createColumn(id: string, title: string) {
       ?.max_order as number) || 0;
 
   db.prepare(
-    "INSERT INTO columns (id, title, order_index) VALUES (?, ?, ?)"
+    "INSERT INTO columns (id, title, order_index) VALUES (?, ?, ?)",
   ).run(id, title, orderIndex + 1);
 
   return db.prepare("SELECT * FROM columns WHERE id = ?").get(id);
@@ -69,7 +69,7 @@ export function reorderColumns(columns: Array<{ id: string }>) {
   for (let i = 0; i < columns.length; i++) {
     db.prepare("UPDATE columns SET order_index = ? WHERE id = ?").run(
       i,
-      columns[i].id
+      columns[i].id,
     );
   }
 }
@@ -78,43 +78,40 @@ export function createTask(
   id: string,
   title: string,
   description: string,
-  columnId: string
+  columnId: string,
 ) {
-  const orderIndex =
-    (db
-      .prepare(
-        "SELECT MAX(order_index) as max_order FROM tasks WHERE column_id = ?"
-      )
-      .get(columnId)?.max_order as number) || 0;
+  const orderIndex = (db.prepare(
+    "SELECT MAX(order_index) as max_order FROM tasks WHERE column_id = ?",
+  )
+    .get(columnId)?.max_order as number) || 0;
 
   db.prepare(
-    "INSERT INTO tasks (id, title, description, column_id, order_index) VALUES (?, ?, ?, ?, ?)"
+    "INSERT INTO tasks (id, title, description, column_id, order_index) VALUES (?, ?, ?, ?, ?)",
   ).run(id, title, description, columnId, orderIndex + 1);
 
   return db.prepare("SELECT * FROM tasks WHERE id = ?").get(id);
 }
 
 export function moveTask(taskId: string, newColumnId: string) {
-  const orderIndex =
-    (db
-      .prepare(
-        "SELECT MAX(order_index) as max_order FROM tasks WHERE column_id = ?"
-      )
-      .get(newColumnId)?.max_order as number) || 0;
+  const orderIndex = (db
+    .prepare(
+      "SELECT MAX(order_index) as max_order FROM tasks WHERE column_id = ?",
+    )
+    .get(newColumnId)?.max_order as number) || 0;
 
   db.prepare(
-    "UPDATE tasks SET column_id = ?, order_index = ? WHERE id = ?"
+    "UPDATE tasks SET column_id = ?, order_index = ? WHERE id = ?",
   ).run(newColumnId, orderIndex + 1, taskId);
 }
 
 export function reorderTasks(
-  tasks: Array<{ id: string; column_id: string; order_index: number }>
+  tasks: Array<{ id: string; column_id: string; order_index: number }>,
 ) {
   for (let i = 0; i < tasks.length; i++) {
     const task = tasks[i];
 
     db.prepare(
-      "UPDATE tasks SET column_id = ?, order_index = ? WHERE id = ?"
+      "UPDATE tasks SET column_id = ?, order_index = ? WHERE id = ?",
     ).run(task.column_id, task.order_index, task.id);
   }
 }
@@ -123,7 +120,7 @@ export function updateTask(id: string, title: string, description: string) {
   db.prepare("UPDATE tasks SET title = ?, description = ? WHERE id = ?").run(
     title,
     description,
-    id
+    id,
   );
 
   return db.prepare("SELECT * FROM tasks WHERE id = ?").get(id);
